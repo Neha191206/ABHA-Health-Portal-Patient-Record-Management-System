@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Health Portal - ABHA System</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="navbar-brand">🏥 ABHA Health Portal</div>
+  <div class="navbar-links">
+    <a href="barcodes.html" class="nav-link">📱 Demo Barcodes</a>
+    <a href="barcode_images.html" class="nav-link">🖼️ Barcode Images</a>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="auth-section">
+  <h2>Welcome to Health Record Portal</h2>
+  <p class="subtitle">Manage your medical records securely</p>
+
+  <div class="button-group">
+    <button class="btn btn-primary" onclick="toggle('login')">Sign In</button>
+    <button class="btn btn-secondary" onclick="toggle('signup')">Sign Up</button>
+  </div>
+
+  <div id="login" class="auth-form">
+    <h3>Sign In to Your Account</h3>
+    <div class="form-group">
+      <label>Aadhaar Number</label>
+      <input id="loginAadhaar" type="text" placeholder="Enter your Aadhaar number">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Enter your password">
+    </div>
+    <button class="btn btn-primary full-width" onclick="login()">Login</button>
+
+    <div class="qr-section">
+      <h4>🔍 Or Scan Aadhaar QR Code</h4>
+      <div id="reader" class="qr-reader"></div>
+    </div>
+  </div>
+
+  <div id="signup" class="auth-form" style="display:none;">
+    <h3>Create New Account</h3>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input id="name" type="text" placeholder="Enter your full name">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input id="email" type="email" placeholder="Enter your email">
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input id="mobile" type="text" placeholder="Enter your mobile number">
+    </div>
+    <div class="form-group">
+      <label>Aadhaar Number</label>
+      <input id="aadhaar" type="text" placeholder="Enter your Aadhaar number">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Create a password">
+    </div>
+    <button class="btn btn-primary full-width" onclick="signup()">Register</button>
+  </div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABHA User Barcode Images</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e3c72;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .barcode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .barcode-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .barcode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .user-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+
+        .aadhaar-number {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .barcode-image {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 15px auto;
+            display: block;
+            background: white;
+            padding: 10px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.4);
+        }
+
+        .download-all {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .download-all-btn {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .download-all-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .instructions {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            color: #388e3c;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 5px;
+        }
+
+        @media print {
+            .download-btn, .download-all {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 ABHA User Barcode Images</h1>
+            <p>PNG Files for QR Login Testing</p>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 How to Use:</h3>
+            <ul>
+                <li>Each image contains a QR code with the user's Aadhaar number</li>
+                <li><strong>Auto-login enabled:</strong> Scanning will automatically log you in and redirect to the patient's home page</li>
+                <li>All demo users have password: <strong>1234</strong> (auto-filled during scan)</li>
+                <li>Green border appears when QR code is successfully scanned</li>
+                <li>Right-click and "Save Image As" to download individual barcodes</li>
+                <li>Print these images or display on mobile devices for testing</li>
+            </ul>
+        </div>
+
+        <div class="barcode-grid">
+            <div class="barcode-card">
+                <div class="user-name">Neha Sharma</div>
+                <div class="aadhaar-number">111122223333</div>
+                <img src="barcodes/Neha_Sharma_111122223333.png" alt="Neha Sharma QR Code" class="barcode-image">
+                <a href="barcodes/Neha_Sharma_111122223333.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Rahul Verma</div>
+                <div class="aadhaar-number">222233334444</div>
+                <img src="barcodes/Rahul_Verma_222233334444.png" alt="Rahul Verma QR Code" class="barcode-image">
+                <a href="barcodes/Rahul_Verma_222233334444.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Priya Patel</div>
+                <div class="aadhaar-number">333344445555</div>
+                <img src="barcodes/Priya_Patel_333344445555.png" alt="Priya Patel QR Code" class="barcode-image">
+                <a href="barcodes/Priya_Patel_333344445555.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Amit Kumar</div>
+                <div class="aadhaar-number">444455556666</div>
+                <img src="barcodes/Amit_Kumar_444455556666.png" alt="Amit Kumar QR Code" class="barcode-image">
+                <a href="barcodes/Amit_Kumar_444455556666.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Anjali Singh</div>
+                <div class="aadhaar-number">555566667777</div>
+                <img src="barcodes/Anjali_Singh_555566667777.png" alt="Anjali Singh QR Code" class="barcode-image">
+                <a href="barcodes/Anjali_Singh_555566667777.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Vikram Rao</div>
+                <div class="aadhaar-number">666677778888</div>
+                <img src="barcodes/Vikram_Rao_666677778888.png" alt="Vikram Rao QR Code" class="barcode-image">
+                <a href="barcodes/Vikram_Rao_666677778888.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Divya Gupta</div>
+                <div class="aadhaar-number">777788889999</div>
+                <img src="barcodes/Divya_Gupta_777788889999.png" alt="Divya Gupta QR Code" class="barcode-image">
+                <a href="barcodes/Divya_Gupta_777788889999.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Rohan Desai</div>
+                <div class="aadhaar-number">888899990000</div>
+                <img src="barcodes/Rohan_Desai_888899990000.png" alt="Rohan Desai QR Code" class="barcode-image">
+                <a href="barcodes/Rohan_Desai_888899990000.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Sakshi Nair</div>
+                <div class="aadhaar-number">999900001111</div>
+                <img src="barcodes/Sakshi_Nair_999900001111.png" alt="Sakshi Nair QR Code" class="barcode-image">
+                <a href="barcodes/Sakshi_Nair_999900001111.png" download class="download-btn">📥 Download</a>
+            </div>
+
+            <div class="barcode-card">
+                <div class="user-name">Arjun Malhotra</div>
+                <div class="aadhaar-number">101010101010</div>
+                <img src="barcodes/Arjun_Malhotra_101010101010.png" alt="Arjun Malhotra QR Code" class="barcode-image">
+                <a href="barcodes/Arjun_Malhotra_101010101010.png" download class="download-btn">📥 Download</a>
+            </div>
+        </div>
+
+        <div class="download-all">
+            <button class="download-all-btn" onclick="downloadAllBarcodes()">📦 Download All Barcodes (ZIP)</button>
+            <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">
+                Note: Individual download buttons are available for each barcode above
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function downloadAllBarcodes() {
+            alert('To download all barcodes as a ZIP file, please manually select and download each image individually, or use the folder: frontend/barcodes/');
+        }
+    </script>
+</body>
+</html>

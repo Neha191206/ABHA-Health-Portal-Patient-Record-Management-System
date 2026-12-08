@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Profile - Health Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="navbar-brand">🏥 ABHA Health Portal</div>
+  <div>
+    <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+    <button class="btn btn-danger" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container dashboard-container">
+
+  <div class="detail-page">
+    <div class="detail-card doctor-card">
+      <h1 id="doctorName">Dr. Name</h1>
+      
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>Doctor ID</label>
+          <p id="doctorId">-</p>
+        </div>
+        <div class="detail-item">
+          <label>Age</label>
+          <p id="doctorAge">-</p>
+        </div>
+        <div class="detail-item">
+          <label>Gender</label>
+          <p id="doctorGender">-</p>
+        </div>
+        <div class="detail-item">
+          <label>Specialization</label>
+          <p id="doctorSpecialization">-</p>
+        </div>
+        <div class="detail-item">
+          <label>Email</label>
+          <p id="doctorEmail">-</p>
+        </div>
+        <div class="detail-item">
+          <label>Phone</label>
+          <p id="doctorPhone">-</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="doctor.js"></script>
+</body>
+</html>

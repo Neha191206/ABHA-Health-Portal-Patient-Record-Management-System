@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Details - Health Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="navbar-brand">🏥 ABHA Health Portal</div>
+  <div>
+    <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+    <button class="btn btn-danger" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container dashboard-container">
+
+  <div class="detail-page">
+    <div class="detail-card hospital-card">
+      <h1 id="hospitalName">Hospital Name</h1>
+      
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>Hospital ID</label>
+          <p id="hospitalId">-</p>
+        </div>
+        <div class="detail-item">
+          <label>Location</label>
+          <p id="hospitalLocation">-</p>
+        </div>
+        <div class="detail-item">
+          <label>City</label>
+          <p id="hospitalCity">-</p>
+        </div>
+        <div class="detail-item">
+          <label>Email</label>
+          <p id="hospitalEmail">-</p>
+        </div>
+        <div class="detail-item">
+          <label>Phone</label>
+          <p id="hospitalPhone">-</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="hospital.js"></script>
+</body>
+</html>

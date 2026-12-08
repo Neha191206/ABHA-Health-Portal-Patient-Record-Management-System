@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABHA User Barcodes - Demo</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e3c72;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .barcode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .barcode-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .barcode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .user-info {
+            margin-bottom: 15px;
+        }
+
+        .user-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .user-details {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .aadhaar-number {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .qr-container {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .qr-code {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            padding: 10px;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(30, 60, 114, 0.4);
+        }
+
+        .instructions {
+            background: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            color: #388e3c;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 5px;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+            .container {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 ABHA Health Portal - User Barcodes</h1>
+            <p>Demo QR Codes for Login Testing</p>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Instructions:</h3>
+            <ul>
+                <li>Each QR code contains the user's Aadhaar number</li>
+                <li><strong>Auto-login enabled:</strong> Scanning will automatically log you in and redirect to the patient's home page</li>
+                <li>All demo users have password: <strong>1234</strong> (auto-filled during scan)</li>
+                <li>Green border appears when QR code is successfully scanned</li>
+                <li>Print this page or save screenshots for testing</li>
+            </ul>
+        </div>
+
+        <div class="barcode-grid" id="barcodeGrid">
+            <!-- QR codes will be generated here -->
+        </div>
+
+        <div style="text-align: center;">
+            <button class="print-btn" onclick="window.print()">🖨️ Print Barcodes</button>
+        </div>
+    </div>
+
+    <script>
+        // Demo user data
+        const users = [
+            { name: "Neha Sharma", email: "neha@gmail.com", aadhaar: "111122223333", mobile: "9876543210" },
+            { name: "Rahul Verma", email: "rahul@gmail.com", aadhaar: "222233334444", mobile: "9998887776" },
+            { name: "Priya Patel", email: "priya@gmail.com", aadhaar: "333344445555", mobile: "9988776655" },
+            { name: "Amit Kumar", email: "amit@gmail.com", aadhaar: "444455556666", mobile: "9977665544" },
+            { name: "Anjali Singh", email: "anjali@gmail.com", aadhaar: "555566667777", mobile: "9966554433" },
+            { name: "Vikram Rao", email: "vikram@gmail.com", aadhaar: "666677778888", mobile: "9955443322" },
+            { name: "Divya Gupta", email: "divya@gmail.com", aadhaar: "777788889999", mobile: "9944332211" },
+            { name: "Rohan Desai", email: "rohan@gmail.com", aadhaar: "888899990000", mobile: "9933221100" },
+            { name: "Sakshi Nair", email: "sakshi@gmail.com", aadhaar: "999900001111", mobile: "9922110099" },
+            { name: "Arjun Malhotra", email: "arjun@gmail.com", aadhaar: "101010101010", mobile: "9911009988" }
+        ];
+
+        // Generate QR codes for all users
+        async function generateBarcodes() {
+            const grid = document.getElementById('barcodeGrid');
+
+            for (const user of users) {
+                const card = document.createElement('div');
+                card.className = 'barcode-card';
+
+                card.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-name">${user.name}</div>
+                        <div class="user-details">${user.email}</div>
+                        <div class="user-details">${user.mobile}</div>
+                        <div class="aadhaar-number">${user.aadhaar}</div>
+                    </div>
+                    <div class="qr-container">
+                        <div class="qr-code" id="qr-${user.aadhaar}"></div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+
+                // Generate QR code
+                try {
+                    await QRCode.toCanvas(document.getElementById(`qr-${user.aadhaar}`), user.aadhaar, {
+                        width: 180,
+                        height: 180,
+                        color: {
+                            dark: '#1e3c72',
+                            light: '#ffffff'
+                        },
+                        errorCorrectionLevel: 'M'
+                    });
+                } catch (error) {
+                    console.error('Error generating QR code for', user.name, error);
+                    document.getElementById(`qr-${user.aadhaar}`).innerHTML = '<p style="color: red;">QR Generation Failed</p>';
+                }
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', generateBarcodes);
+    </script>
+</body>
+</html>

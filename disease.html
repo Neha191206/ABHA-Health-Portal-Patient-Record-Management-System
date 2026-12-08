@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Disease Information - Health Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="navbar-brand">🏥 ABHA Health Portal</div>
+  <div>
+    <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+    <button class="btn btn-danger" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container dashboard-container">
+
+  <div class="detail-page">
+    <div class="detail-card disease-card">
+      <h1 id="diseaseName">Disease Name</h1>
+      
+      <div class="disease-content">
+        <div class="disease-section">
+          <label>ICD Code</label>
+          <p id="diseaseICD">-</p>
+        </div>
+
+        <div class="disease-section">
+          <h3>📋 Description</h3>
+          <p id="diseaseDescription">-</p>
+        </div>
+
+        <div class="disease-section">
+          <h3>💊 Treatment</h3>
+          <p id="diseaseTreatment">-</p>
+        </div>
+
+        <div class="disease-section">
+          <h3>🛡️ Prevention</h3>
+          <p id="diseasePrevention">-</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="disease.js"></script>
+</body>
+</html>

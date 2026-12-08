@@ -1,0 +1,16 @@
+{
+  "name": "health-system",
+  "version": "1.0.0",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "pg": "^8.11.0",
+    "qrcode": "^1.5.4",
+    "sqlite3": "^6.0.1"
+  }
+}

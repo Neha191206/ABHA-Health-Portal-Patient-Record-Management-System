@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard - Health Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="navbar-brand">🏥 ABHA Health Portal</div>
+  <button class="btn btn-danger" onclick="logout()">Logout</button>
+</div>
+
+<div class="container dashboard-container">
+
+  <!-- Patient Information Card -->
+  <div class="patient-card">
+    <h2>👤 Patient Information</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <label>Full Name</label>
+        <p id="patientName">-</p>
+      </div>
+      <div class="info-item">
+        <label>Aadhaar Number</label>
+        <p id="patientAadhaar">-</p>
+      </div>
+      <div class="info-item">
+        <label>Email</label>
+        <p id="patientEmail">-</p>
+      </div>
+      <div class="info-item">
+        <label>Mobile Number</label>
+        <p id="patientMobile">-</p>
+      </div>
+      <div class="info-item">
+        <label>ABHA Linked</label>
+        <p id="patientABHA">-</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical Records Section -->
+  <div class="records-section">
+    <h2>📋 Medical Records</h2>
+    
+    <div class="records-controls">
+      <button class="btn btn-primary" onclick="loadRecords()">Refresh Records</button>
+      <select id="recordsFilter" onchange="filterRecords()" class="filter-select">
+        <option value="">All Records</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="recordsTable" class="records-table">
+        <thead>
+          <tr>
+            <th>Record ID</th>
+            <th>Patient Name</th>
+            <th>Doctor Name</th>
+            <th>Hospital Name</th>
+            <th>Disease</th>
+            <th>ICD Code</th>
+            <th>Check-up Date</th>
+            <th>Prescription</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody">
+          <tr>
+            <td colspan="8" class="no-data">Loading records...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script src="home.js"></script>
+</body>
+</html>
